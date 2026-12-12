@@ -1,0 +1,13 @@
+{
+  "name": "retrobyte-cobol-store",
+  "version": "1.0.0",
+  "description": "Online store with a GnuCOBOL business logic backend",
+  "main": "server.js",
+  "scripts": {
+    "build:cobol": "cobc -x -free cobol/order_processor.cbl -o cobol/order_processor",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
