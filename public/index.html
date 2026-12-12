@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RetroByte | COBOL-Powered Tech Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">RetroByte<span>//COBOL</span></div>
+    <div class="promo-banner">Spend over $200 for an automatic 10% COBOL-verified discount!</div>
+  </header>
+
+  <main class="container">
+    <section class="catalog-section">
+      <h2>Hardware Catalog</h2>
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <aside class="cart-section">
+      <h2>Order Summary</h2>
+      <div id="cart-items" class="cart-items">
+        <p class="empty-msg">Your cart is empty.</p>
+      </div>
+
+      <button id="checkout-btn" class="btn-primary" disabled>Calculate & Checkout via COBOL</button>
+
+      <div id="receipt-box" class="receipt-box hidden">
+        <h3>COBOL Processed Receipt</h3>
+        <div class="receipt-row"><span>Subtotal:</span> <span id="res-subtotal">$0.00</span></div>
+        <div class="receipt-row discount"><span>Bulk Discount (10%):</span> <span id="res-discount">-$0.00</span></div>
+        <div class="receipt-row"><span>Sales Tax (8%):</span> <span id="res-tax">$0.00</span></div>
+        <div class="receipt-row total"><span>Grand Total:</span> <span id="res-total">$0.00</span></div>
+        <div class="cobol-debug">
+          <small>Raw COBOL Output:</small>
+          <code id="raw-cobol"></code>
+        </div>
+      </div>
+
+      <div id="error-box" class="error-box hidden"></div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
