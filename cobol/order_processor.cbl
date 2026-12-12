@@ -69,7 +69,7 @@ IDENTIFICATION DIVISION.
            COMPUTE WS-STOCK = FUNCTION NUMVAL(WS-STOCK-STR).
            COMPUTE WS-QTY   = FUNCTION NUMVAL(WS-QTY-STR).
 
-      *    Business Rule 1: Quantity must be greater than zero
+      *>    Business Rule 1: Quantity must be greater than zero
            IF WS-QTY <= 0
                MOVE "ERROR" TO WS-STATUS
                STRING "Invalid quantity for item " DELIMITED BY SIZE
@@ -79,7 +79,7 @@ IDENTIFICATION DIVISION.
                EXIT PARAGRAPH
            END-IF.
 
-      *    Business Rule 2: Stock availability validation
+      *>    Business Rule 2: Stock availability validation
            IF WS-QTY > WS-STOCK
                MOVE "ERROR" TO WS-STATUS
                STRING "Insufficient stock for " DELIMITED BY SIZE
@@ -93,14 +93,14 @@ IDENTIFICATION DIVISION.
            ADD WS-LINE-TOTAL TO WS-SUBTOTAL.
 
        CALCULATE-TOTALS.
-      *    Business Rule 3: 10% Discount on orders over $200.00
+      *>    Business Rule 3: 10% Discount on orders over $200.00
            IF WS-SUBTOTAL > 200.00
                COMPUTE WS-DISCOUNT ROUNDED = WS-SUBTOTAL * 0.10
            ELSE
                MOVE 0 TO WS-DISCOUNT
            END-IF.
 
-      *    Business Rule 4: 8% Sales Tax applied after discount
+      *>    Business Rule 4: 8% Sales Tax applied after discount
            COMPUTE WS-TAX ROUNDED = (WS-SUBTOTAL - WS-DISCOUNT) * 0.08.
            COMPUTE WS-GRAND-TOTAL = WS-SUBTOTAL - WS-DISCOUNT + WS-TAX.
 
